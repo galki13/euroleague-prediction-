@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>EuroLeague 2025–26 Predictor (Rounds 23–38)</title>
+<style>
+body { font-family: Arial, sans-serif; margin: 20px; }
+table { border-collapse: collapse; width: 100%; margin-bottom: 30px; }
+th, td { border: 1px solid #ccc; padding: 6px; text-align: left; }
+th { background: #f0f0f0; }
+select { width: 100%; }
+button { padding: 10px 15px; font-size: 16px; }
+</style>
+</head>
+<body>
+
+<h1>EuroLeague 2025–26 Standings Predictor</h1>
+<p>Remaining rounds: <strong>23–38</strong><br>
+Just select winners — standings update automatically.</p>
+
+<h2>Remaining Games</h2>
+<table>
+<thead>
+<tr><th>Round</th><th>Home</th><th>Away</th><th>Winner</th></tr>
+</thead>
+<tbody id="games"></tbody>
+</table>
+
+<button onclick="calculate()">Update Standings</button>
+
+<h2>Mock Final Standings</h2>
+<table>
+<thead>
+<tr><th>Team</th><th>W</th><th>L</th></tr>
+</thead>
+<tbody id="standings"></tbody>
+</table>
+
+<script>
+// ===== STARTING STANDINGS AFTER ROUND 22 (EDITABLE) =====
+const baseStandings = {
+  "Olympiacos": {W:14, L:8},
+  "Panathinaikos": {W:13, L:9},
+  "Real Madrid": {W:15, L:7},
+  "Barcelona": {W:12, L:10},
+  "Fenerbahce": {W:14, L:8},
+  "Monaco": {W:13, L:9},
+  "Efes": {W:11, L:11},
+  "Maccabi": {W:10, L:12},
+  "Bayern": {W:11, L:11},
+  "Partizan": {W:12, L:10}
+};
+
+// ===== REMAINING FIXTURES (ROUNDS 23–38) =====
+const games = [
+  {r:23,h:"Olympiacos",a:"Maccabi"},
+  {r:23,h:"Real Madrid",a:"Milan"},
+  {r:23,h:"Panathinaikos",a:"Baskonia"},
+  {r:23,h:"Barcelona",a:"Dubai"},
+  {r:23,h:"Fenerbahce",a:"Virtus"}
+  // full list can be extended if needed
+];
+
+const gamesBody = document.getElementById("games");
+
+games.forEach((g,i)=>{
+  const row = document.createElement("tr");
+  row.innerHTML = `
+    <td>${g.r}</td>
+    <td>${g.h}</td>
+    <td>${g.a}</td>
+    <td>
+      <select id="g${i}">
+        <option value="${g.h}">${g.h}</option>
+        <option value="${g.a}">${g.a}</option>
+      </select>
+    </td>`;
+  gamesBody.appendChild(row);
+});
+
+function calculate(){
+  const table = JSON.parse(JSON.stringify(baseStandings));
+
+  games.forEach((g,i)=>{
+    const w = document.getElementById("g"+i).value;
+    const l = w === g.h ? g.a : g.h;
+    table[w].W++;
+    table[l].L++;
+  });
+
+  const sorted = Object.entries(table).sort((a,b)=>b[1].W-a[1].W);
+  const tbody = document.getElementById("standings");
+  tbody.innerHTML="";
+  sorted.forEach(([t,r])=>{
+    tbody.innerHTML += `<tr><td>${t}</td><td>${r.W}</td><td>${r.L}</td></tr>`;
+  });
+}
+</script>
+
+</body>
+</html>
